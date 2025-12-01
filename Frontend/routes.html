@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YOUR BUS | Routes</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --primary: #004d99;
+      --accent: #00bcd4;
+      --card: #ffffff;
+      --dark-bg: #1e1e1e;
+      --text-color: #222;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: var(--bg, #f5f5f5);
+    }
+
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .routes-hero {
+      padding: 3rem 1rem 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      text-align: center;
+    }
+
+    .routes-hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .routes-hero p {
+      font-size: 1.2rem;
+    }
+
+    .search-box {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .search-box input {
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      width: 80%;
+      max-width: 500px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .route-list {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 1rem;
+    }
+
+    .route-card {
+      background: var(--card);
+      margin-bottom: 1rem;
+      padding: 1.2rem 1.5rem;
+      border-left: 6px solid var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .route-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .route-icon {
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+
+    .route-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .route-info strong {
+      font-size: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #111;
+      color: #ccc;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .routes-hero h2 {
+        font-size: 2rem;
+      }
+
+      .route-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">YOUR BUS</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="track.html">Track</a>
+      <a href="routes.html">Routes</a>
+      <a href="contact.html">Contact</a>
+      <button id="darkToggle" class="toggle-dark">Dark Mode</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="routes-hero">
+    <h2>Explore City Bus Routes</h2>
+    <p>Find the best route to your destination with ease.</p>
+  </section>
+
+  <!-- Search -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search routes...">
+  </div>
+
+ <!-- Route List -->
+<section class="route-list" id="routeList">
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 1</strong> Delhi → Jaipur (via Gurgaon & Bhiwadi)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 2</strong> Delhi → Agra (via Yamuna Expressway)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 3</strong> Delhi → Chandigarh (via Karnal & Ambala)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 4</strong> Delhi → Lucknow (via Kanpur)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 5</strong> Delhi → Dehradun (via Roorkee & Haridwar)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 6</strong> Delhi → Manali (via Mandi & Kullu)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 7</strong> Delhi → Amritsar (via Ludhiana & Jalandhar)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 8</strong> Delhi → Shimla (via Solan)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 9</strong> Delhi → Udaipur (via Ajmer & Bhilwara)
+    </div>
+  </div>
+  <div class="route-card">
+    <span class="route-icon">🚌</span>
+    <div class="route-info">
+      <strong>Route 10</strong> Delhi → Rishikesh (via Muzaffarnagar & Haridwar)
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 YOUR BUS | Built by Akshat</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script src="loading.js"></script>
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const routes = document.querySelectorAll('.route-card');
+
+    searchInput.addEventListener('input', () => {
+      const value = searchInput.value.toLowerCase();
+      routes.forEach(route => {
+        const text = route.innerText.toLowerCase();
+        route.style.display = text.includes(value) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

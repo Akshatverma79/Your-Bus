@@ -1,0 +1,597 @@
+:root {
+  --primary: #003366;
+  --accent: #00bcd4;
+  --bg: #f4f9ff;
+  --text: #333;
+  --card: white;
+  --border-radius: 10px;
+  --transition-speed: 0.3s;
+  --btn-hover: #0097a7;
+}
+
+body.dark-mode {
+  --bg: #121212;
+  --text: #eee;
+  --card: #1e1e1e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background var(--transition-speed), color var(--transition-speed);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+}
+
+header {
+  background: var(--primary);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  color: white;
+  font-size: 1.8rem;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.toggle-dark {
+  background: var(--accent);
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background var(--transition-speed);
+}
+
+.toggle-dark:hover {
+  background: var(--btn-hover);
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 90vh;
+  background: linear-gradient(to right, #003366, #005b99);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.hero .form-container {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"] {
+  padding: 0.8rem;
+  width: 280px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1.1rem;
+  transition: all var(--transition-speed);
+}
+
+input[type="text"]:focus {
+  outline: 2px solid var(--accent);
+}
+
+button {
+  padding: 0.8rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background var(--transition-speed);
+}
+
+button:hover {
+  background: var(--btn-hover);
+}
+
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 1rem;
+}
+
+.content {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.content ul {
+  list-style: none;
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+.content ul li {
+  margin: 1rem 0;
+}
+
+form input[type="text"],
+form textarea {
+  padding: 0.8rem;
+  width: 100%;
+  margin: 1rem 0;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+}
+
+form button {
+  padding: 0.8rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+form button:hover {
+  background: var(--btn-hover);
+}
+
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-speed), visibility var(--transition-speed);
+}
+/* Add this to the existing style.css */
+
+/* For page transitions */
+.page {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.page.active {
+  opacity: 1;
+}
+
+body {
+  overflow-x: hidden; /* Prevent horizontal scroll during transition */
+}
+
+/* For the fade-in effect */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out forwards;
+}
+
+/* Keyframes for fading in */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Slide in for page transitions */
+@keyframes slideIn {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Example: slide transition on page load */
+
+/* Add this to style.css */
+body.fade-out {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+
+/* Button Hover Effect */
+button:hover, .nav-links a:hover {
+  transform: scale(1.1); /* Slightly enlarge */
+  background-color: #2f8dfd; /* Change color on hover */
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* Link Hover Effect */
+.nav-links a:hover {
+  color: #ff6f61; /* Change color to red */
+  text-decoration: underline;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+/* Add a moving background gradient */
+body {
+  background: linear-gradient(45deg, #ff6f61, #f7b5d9, #2f8dfd, #6c9ef8);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+/* Keyframes for background movement */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+/* Basic Reset and Layout */
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #f4f4f4;
+}
+
+header {
+  background-color: #2f8dfd;
+  padding: 15px 0;
+  text-align: center;
+}
+
+header .logo {
+  color: white;
+  font-size: 1.8em;
+  text-decoration: none;
+}
+
+.nav-links {
+  margin-top: 10px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 1.1em;
+}
+
+button.toggle-dark {
+  padding: 5px 10px;
+  font-size: 1em;
+  cursor: pointer;
+  border: none;
+  background-color: #333;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+button.toggle-dark:hover {
+  background-color: #444;
+}
+
+footer {
+  background-color: #2f8dfd;
+  padding: 10px 0;
+  text-align: center;
+  color: white;
+}
+
+/* Dark Mode Styling */
+body.dark-mode {
+  background-color: #333;
+  /* color: white; */
+}
+
+body.dark-mode header {
+  background-color: #1c4b7b;
+}
+
+body.dark-mode footer {
+  background-color: #1c4b7b;
+}
+
+body.dark-mode .nav-links a {
+  color: #ccc;
+}
+
+.contact-form-container {
+  margin-top: 100px;
+}
+
+/* Contact Form Styles */
+.contact-form-container {
+  max-width: 800px;
+  margin: 80px auto 50px auto; /* Add top margin to prevent overlap with header */
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease-out;
+}
+
+
+.contact-form-container h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+.contact-form-container p {
+  text-align: center;
+  font-size: 1.2em;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form label {
+  font-size: 1.1em;
+  margin-bottom: 5px;
+}
+
+.contact-form input, .contact-form textarea {
+  padding: 10px;
+  font-size: 1em;
+  border: 1px solid #3c1212;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: #2f8dfd;
+  outline: none;
+}
+
+.contact-form textarea {
+  height: 150px;
+  resize: vertical;
+}
+
+.submit-btn {
+  padding: 12px 20px;
+  background-color: #2f8dfd;
+  color: white;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #1c6fd3;
+}
+
+/* Input and Button Focus Animations */
+input, textarea {
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* Fade In Animation for Form */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contact-form-container {
+    padding: 20px;
+    margin: 20px;
+  }
+}
+
+/* Change header background only on the index page */
+body.index-page header {
+  background-color: #091729; /* Dark navy blue example */
+  color: white;
+}
+
+body.index-page .nav-links a {
+  color: white;
+}
+
+body.index-page .nav-links a:hover {
+  color: #0e2427;
+}
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3); /* semi-transparent black */
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-links a,
+.toggle-dark {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nav-links a:hover,
+.toggle-dark:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+.contact-form-container {
+  padding: 4rem 2rem;
+  background: #f9f9f9;
+  color: #333;
+}
+
+.contact-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.contact-info, .contact-form-box {
+  flex: 1 1 400px;
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+.contact-info h2,
+.contact-form-box h2 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  color: #004085;
+}
+
+.contact-info p {
+  margin: 0.3rem 0;
+}
+
+.map-container {
+  margin-top: 1rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.contact-form label {
+  display: block;
+  margin: 1rem 0 0.4rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.submit-btn {
+  margin-top: 1.2rem;
+  padding: 0.8rem 1.5rem;
+  background-color: #007bff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #0056b3;
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YOUR BUS | Track</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    .track-hero {
+      margin-top: 90px;
+      padding: 3rem 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+    }
+
+    .track-hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .track-hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: #e0f7fa;
+    }
+
+    .track-form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .track-form input {
+      padding: 0.8rem 1rem;
+      font-size: 1.1rem;
+      border-radius: var(--border-radius);
+      border: 1px solid #ccc;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .track-form button {
+      padding: 0.8rem 1rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: var(--border-radius);
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+    }
+
+    #map {
+      height: 400px;
+      width: 90%;
+      max-width: 1000px;
+      margin: 2rem auto;
+      display: none; /* hidden by default */
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+    }
+
+    @media (max-width: 600px) {
+      .track-hero h2 {
+        font-size: 2rem;
+      }
+
+      .track-form input, .track-form button {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<input type="text" id="busNumber" placeholder="e.g., BUS202">
+<button onclick="trackBus()">Track</button>
+<div id="map" style="height: 400px;"></div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<body>
+  <header>
+    <a class="logo" href="index.html">YOUR BUS</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="track.html">Track</a>
+      <a href="routes.html">Routes</a>
+      <a href="contact.html">Contact</a>
+      <button id="darkToggle" class="toggle-dark">Dark Mode</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="track-hero">
+    <h2>Track Your Bus</h2>
+    <p>Enter your bus number to get live updates on its location.</p>
+    <form class="track-form" onsubmit="trackBus(event)">
+      <input type="text" id="busNumber" placeholder="e.g., BUS 202" required />
+      <button type="submit">Track Now</button>
+    </form>
+  </section>
+
+  <!-- Map Section -->
+  <div id="map"></div>
+
+  <footer>
+    <p>© 2025 YOUR BUS | Built by Akshat</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Custom Map Logic -->
+  <script>
+  let map;
+  let marker;
+
+  async function trackBus(e) {
+    e.preventDefault();
+
+    const busNumber = document.getElementById("busNumber").value.trim().toUpperCase();
+    const mapContainer = document.getElementById("map");
+
+    try {
+      const res = await fetch(`http://localhost:8000/api/bus-location/${busNumber}`);
+      const data = await res.json();
+      console.log(data);
+
+
+      if (data.error) {
+        alert(data.error);
+        return;
+      }
+
+      const { lat, lng } = data;
+
+      mapContainer.style.display = "block";
+
+      if (!map) {
+        map = L.map("map").setView([lat, lng], 13);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: '© OpenStreetMap contributors',
+        }).addTo(map);
+        marker = L.marker([lat, lng]).addTo(map).bindPopup(`Bus ${busNumber}`).openPopup();
+      } else {
+        map.setView([lat, lng], 13);
+        marker.setLatLng([lat, lng]).setPopupContent(`Bus ${busNumber}`).openPopup();
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Unable to fetch bus location.");
+    }
+  }
+</script>
+
+
+  <script src="script.js"></script>
+  <script src="loading.js"></script>
+</body>
+</html>
